@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import GoldenBg from "./Motions";
-import HeroImage from "../Images/section-1.png";
+import HeroImage from "../Images/Dashboard.jpg";
 import BgImage from "../Images/Bg-ww.jpg";
 import Loaders from "../components/Loaders";
 import MagneticButton from "./Button";
@@ -32,9 +32,8 @@ const HeroSection = () => {
 
         {/* 🔝 TOP CENTER CONTENT */}
         <div
-          className={`max-w-4xl mx-auto text-center space-y-6 transition-all duration-1000 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
+          className={`max-w-4xl mx-auto text-center space-y-6 transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+            }`}
         >
           <h1 className="text-[34px] lg:text-[85px] font-extrabold leading-[1.1]">
             <span className="block">
@@ -50,7 +49,7 @@ const HeroSection = () => {
             Fearlessly with <strong>Stockount</strong>.
           </p>
 
-          
+
         </div>
 
         {/* 🔽 BOTTOM CONTENT */}
@@ -61,10 +60,10 @@ const HeroSection = () => {
 
             {/* BULLET POINTS */}
             <ul className="space-y-4 text-[14px] lg:text-lg text-[#FEF0FF]/90" >
-            <p className="text-[14px] lg:text-xl text-[#FEF0FF]/80">
-            If you manage <strong>1,000+ SKUs</strong> across one or more
-            locations, this is for you. Right now:
-          </p>
+              <p className="text-[14px] lg:text-xl text-[#FEF0FF]/80">
+                If you manage <strong>1,000+ SKUs</strong> across one or more
+                locations, this is for you. Right now:
+              </p>
               <li className="flex items-start gap-3">
                 <span className="text-[#FF4FD8] text-xl">•</span>
                 Your inventory numbers look fine
@@ -89,33 +88,33 @@ const HeroSection = () => {
             </p>
 
             {/* CTA */}
-           <div className="flex flex-col items-start gap-4 mt-6">
-  {/* CTA Button */}
-  <MagneticButton
-    className="
+            <div className="flex flex-col items-start gap-4 mt-6">
+              {/* CTA Button */}
+              <MagneticButton
+                className="
       bg-gradient-to-r from-purple-600 to-fuchsia-600
       text-white font-semibold
       py-4 px-2 lg:px-10 rounded-xl
       text-[12px] lg:text-lg
       w-fit flex items-center justify-center ml-4 lg:ml-0
     "
-  >
-    BOOK YOUR FREE 30-MIN AUDIT ASSESSMENT
-  </MagneticButton>
+              >
+                BOOK YOUR FREE 30-MIN AUDIT ASSESSMENT
+              </MagneticButton>
 
-  {/* Hurry text */}
-  <p className="text-[#FFF] font-semibold text-left text-base text-center">
-    HURRY! Only <span className="text-red-500">08 slots</span> left for the free audit assessment
-  </p>
+              {/* Hurry text */}
+              <p className="text-[#FFF] font-semibold text-left text-base text-center">
+                HURRY! Only <span className="text-red-500">08 slots</span> left for the free audit assessment
+              </p>
 
-  {/* Loaders */}
-  <div className="flex justify-center lg:justify-start ml-4 lg:ml-0">
-    <Loaders />
-  </div>
-</div>
+              {/* Loaders */}
+              <div className="flex justify-center lg:justify-start ml-4 lg:ml-0">
+                <Loaders />
+              </div>
+            </div>
 
 
-            
+
 
           </div>
 
@@ -129,8 +128,12 @@ const HeroSection = () => {
             <img
               src={HeroImage}
               alt="Inventory Audit"
-              className="w-full max-w-lg rounded-2xl shadow-[0_20px_60px_rgba(199,125,255,0.35)]"
+              className="w-full sm:w-[420px] lg:w-[560px] 
+             h-[300px] sm:h-[360px] lg:h-[440px]
+             object-fill rounded-2xl
+             shadow-[0_20px_60px_rgba(199,125,255,0.35)]"
             />
+
           </motion.div>
         </div>
 

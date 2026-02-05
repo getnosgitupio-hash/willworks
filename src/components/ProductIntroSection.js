@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Loaders from "../components/Loaders";
 import MagneticButton from "../components/Button"
-import screen from "../Images/product-page.png";
+import screen from "../Images/Stockount.jpg";
 
 const ProductIntroSection = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -124,28 +124,16 @@ const ProductIntroSection = () => {
   </div>
 
   {/* RIGHT PHONE MOCKUP */}
-  <div
-    className={`transition-all duration-1000
-      ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"}`}
-  >
-    <div className="relative max-w-md mx-auto animate-[float-phone_6s_ease-in-out_infinite]">
-      <div className="bg-[#0F0A1F] rounded-3xl p-3 shadow-2xl">
-        <div className="bg-black rounded-2xl p-1">
-          <div className="rounded-xl overflow-hidden aspect-[9/10]">
-            <img
-              src={screen}
-              alt="App preview"
-              className="w-full h-full object-contain"
-            />
-          </div>
-        </div>
-      </div>
+  <div className="relative w-full h-[520px] lg:h-[620px] flex items-center justify-center">
+  <img
+    src={screen}
+    alt="App preview"
+    className="w-full h-full object-contain scale-110"
+  />
+</div>
 
-      {/* DECORATIVE FLOATING SHAPES */}
-      <div className="absolute -top-6 -right-6 w-16 h-16 bg-purple-400 rounded-full opacity-20"></div>
-      <div className="absolute -bottom-6 -left-6 w-12 h-12 bg-fuchsia-400 rounded-full opacity-20"></div>
-    </div>
-  </div>
+
+
 
 </div>
 
