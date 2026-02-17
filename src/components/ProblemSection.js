@@ -41,7 +41,7 @@ const ProblemSection = () => {
 
 
   return (
-    <section className="py-16 lg:py-10 bg-black">
+    <section id="second-section" className="py-16 lg:py-10 bg-black">
       <div className="max-w-6xl mx-auto px-6 text-center">
 
         <h2 className="text-[26px] lg:text-5xl font-semibold text-white mb-5">

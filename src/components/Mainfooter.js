@@ -3,14 +3,33 @@ import stopwatchIcon from "../Images/stopwatch.png";
 
 const Footer = ({ openPopup }) => {
   const [timeLeft, setTimeLeft] = useState(3 * 60 + 36); // 03:36
+  const [isVisible, setIsVisible] = useState(false); // Footer visibility
   const currentMonth = new Date().toLocaleString("default", { month: "long" });
 
-  // ⏳ Countdown timer
+  // Countdown timer
   useEffect(() => {
     const timer = setInterval(() => {
       setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
     return () => clearInterval(timer);
+  }, []);
+
+  // Scroll detection
+  useEffect(() => {
+    const handleScroll = () => {
+      const secondSection = document.getElementById("second-section");
+      if (secondSection) {
+        const sectionTop = secondSection.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        // Show footer when second section enters the viewport
+        setIsVisible(sectionTop < windowHeight);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll(); // Check on mount
+
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const formatTime = (secs) => {
@@ -19,7 +38,6 @@ const Footer = ({ openPopup }) => {
     return `${m} : ${s}`;
   };
 
-  // 🟢 Popup click handler
   const handleClick = (e) => {
     e.preventDefault();
     if (typeof openPopup === "function") {
@@ -29,18 +47,21 @@ const Footer = ({ openPopup }) => {
     }
   };
 
+  if (!isVisible) return null; // Hide footer if not visible
+
   return (
     <footer
-      className="fixed bottom-4 left-1/2 -translate-x-1/2 w-full z-[9999] mt-10"
+      className="fixed bottom-0 left-0 w-full z-50 px-2 sm:px-4"
       aria-live="polite"
     >
-      <div className="mx-auto max-w-screen-2xl px-2 sm:px-4">
-       <div
-  className="bg-gradient-to-r from-[#2B0033] via-[#3B004A] to-[#1A001F] text-white
-             rounded-2xl shadow-2xl backdrop-blur-sm
-             px-4 py-2 sm:px-6 lg:px-8 lg:py-4"
->
+      <div className="mx-auto max-w-screen-2xl">
+        <div
+          className="bg-gradient-to-r from-[#2B0033] via-[#3B004A] to-[#1A001F]
+                     text-white rounded-2xl shadow-2xl backdrop-blur-sm
+                     px-4 py-2 sm:px-6 lg:px-8 lg:py-4"
+        >
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+
             {/* LEFT: Timer + subtext */}
             <div className="flex flex-col items-center justify-center gap-2">
               <div className="flex items-center gap-3">
@@ -71,7 +92,14 @@ const Footer = ({ openPopup }) => {
             {/* RIGHT: CTA + subtext */}
             <div className="flex flex-col items-center lg:items-center">
               <button
-                onClick={handleClick}
+                
+           onClick={() => {
+    const section = document.getElementById("audit");
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+  }}
+      
                 className="group relative isolate overflow-hidden
                            inline-flex items-center justify-center
                            rounded-full px-8 sm:px-10 lg:px-8 py-3 sm:py-4 lg:py-3
@@ -102,12 +130,11 @@ const Footer = ({ openPopup }) => {
                 />
               </button>
 
-             
-
               <div className="mt-2 text-[12px] sm:text-[13px] text-white/80 max-w-[420px] text-center">
                 See How Replaces 6+ Tools - Your Team’s Advantage
               </div>
             </div>
+
           </div>
         </div>
       </div>

@@ -70,7 +70,7 @@ const OperationsExperienceSection = () => {
         <div className="text-center mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
             What Operations{" "}
-           
+
             <span
               className="text-transparent bg-clip-text
               bg-gradient-to-r from-purple-400 to-fuchsia-500"
@@ -78,7 +78,7 @@ const OperationsExperienceSection = () => {
               Leaders Are Experiencing
             </span>
           </h2>
-        
+
         </div>
 
         {/* Cards */}
@@ -94,11 +94,10 @@ const OperationsExperienceSection = () => {
               bg-white/95 backdrop-blur
               border border-white/10 rounded-2xl p-8
               shadow-lg transition-all duration-700 transform
-              ${
-                visibleCards.includes(index)
+              ${visibleCards.includes(index)
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-10"
-              }`}
+                }`}
             >
               <p className="text-gray-700 leading-relaxed mb-6">
                 “{item.quote}”
@@ -123,7 +122,13 @@ const OperationsExperienceSection = () => {
             chaos with real-time confidence.
           </p>
 
-           <MagneticButton
+          <MagneticButton
+  onClick={() => {
+    const section = document.getElementById("audit");
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+  }}
   className="
     bg-gradient-to-r from-purple-600 to-fuchsia-600
     text-white font-semibold
@@ -131,16 +136,17 @@ const OperationsExperienceSection = () => {
     text-[10px] lg:text-xl
   "
 >
-Join Operations Leaders Delivering Measurable Results
+  Join Operations Leaders Delivering Measurable Results
 </MagneticButton>
 
- <p className="text-[#FFF] font-semibold mt-4 ">
-    HURRY! Only <span className="text-red-500">08 slots</span> left for the free audit assessment
-  </p>
+
+          <p className="text-[#FFF] font-semibold mt-4 ">
+            HURRY! Only <span className="text-red-500">08 slots</span> left for the free audit assessment
+          </p>
 
 
           <p className="font-semibold text-lg text-white mt-6">
-         Users report 60% faster audits and confident multi-location scaling.
+            Users report 60% faster audits and confident multi-location scaling.
           </p>
 
           <div className="mt-6">

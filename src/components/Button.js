@@ -4,7 +4,8 @@ const MagneticButton = ({
   children,
   className = "",
   strength = 0.22,     // subtle magnetic pull
-  hoverScale = 1.04,   // premium scale (DON'T exceed 1.05)
+  hoverScale = 1.04,   // premium scale
+  onClick              // ✅ ADD THIS
 }) => {
   const buttonRef = useRef(null);
 
@@ -38,12 +39,14 @@ const MagneticButton = ({
       ref={buttonRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
+      onClick={onClick}     // ✅ FIXED
       className={`
         relative
         transition-[transform,box-shadow]
         duration-300
         ease-[cubic-bezier(0.22,1,0.36,1)]
         will-change-transform
+        cursor-pointer
         ${className}
       `}
     >

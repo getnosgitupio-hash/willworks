@@ -20,7 +20,7 @@ export default function AuditLanding() {
 
       {/* ================= HERO ================= */}
       <section className="relative overflow-hidden bg-gradient-to-b from-white/5 to-transparent backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-6 py-14 md:py-20 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 py-14 md:py-16 relative z-10">
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -37,7 +37,7 @@ export default function AuditLanding() {
 
       {/* ================= VALUE POINTS ================= */}
       <section className="relative bg-gradient-to-b from-transparent via-white/5 to-transparent">
-        <div className="max-w-7xl mx-auto px-6 py-4 lg:py-16 md:py-14 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 py-4 lg:py-2 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12">
             {[
               "Build audit confidence where every batch is traceable and every location synchronized",
@@ -47,6 +47,8 @@ export default function AuditLanding() {
               "Track real-time visibility across all locations with live dashboards",
               "Automate expiry management, variance detection, and recall procedures",
               "Create perpetual audit readiness where audits become routine inspections, not nightmares",
+              "Any type or any size of inventory can be handled using Stockount.",
+              "Perfect tool for external auditing firms, who handles multiple companies"
             ].map((text, i) => (
               <motion.div
                 key={i}
@@ -145,11 +147,17 @@ export default function AuditLanding() {
       </motion.section>
 
       {/* ================= CTA ================= */}
-      <div className="relative flex flex-col items-center py-20 text-center">
+      <div className="relative flex flex-col items-center py-20 lg:py-12 text-center">
         <div className="absolute inset-0 bg-gradient-to-t from-purple-600/10 to-transparent blur-3xl" />
 
         <div className="relative z-10 flex flex-col items-center gap-6">
-          <MagneticButton
+          <MagneticButton 
+           onClick={() => {
+    const section = document.getElementById("audit");
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+  }}
             className="
               bg-gradient-to-r from-purple-600 to-fuchsia-600
               text-white font-semibold

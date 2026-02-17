@@ -51,7 +51,7 @@ const ProductIntroSection = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative py-14 lg:py-24
+      className="relative py-14 lg:py-16 pb-0 lg:pb-6
       bg-gradient-to-br from-[#0B0614] via-[#1A0F2E] to-[#2A0F45]
       overflow-hidden mx-auto"
     >
@@ -124,7 +124,7 @@ const ProductIntroSection = () => {
   </div>
 
   {/* RIGHT PHONE MOCKUP */}
-  <div className="relative w-full h-[520px] lg:h-[620px] flex items-center justify-center">
+  <div className="relative w-full h-[380px] lg:h-[620px] flex items-center justify-center">
   <img
     src={screen}
     alt="App preview"
@@ -146,7 +146,12 @@ const ProductIntroSection = () => {
               : "opacity-0 translate-y-10"
           }`}
         >
-         <MagneticButton
+         <MagneticButton   onClick={() => {
+    const section = document.getElementById("audit");
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+  }}
   className="
     bg-gradient-to-r from-purple-600 to-fuchsia-600
     text-white font-semibold

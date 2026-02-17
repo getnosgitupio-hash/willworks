@@ -120,7 +120,7 @@ const MetricsSection = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative py-10 lg:py-20 bg-gradient-to-br from-black via-[#14001f] to-[#2a0140]"
+      className="relative py-10 lg:py-14 bg-gradient-to-br from-black via-[#14001f] to-[#2a0140]"
     >
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
@@ -177,7 +177,12 @@ const MetricsSection = () => {
 
         <div className="text-center mt-10 lg:mt-20">
          
-           <MagneticButton
+           <MagneticButton  onClick={() => {
+    const section = document.getElementById("audit");
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+  }}
   className="
     bg-gradient-to-r from-purple-600 to-fuchsia-600
     text-white font-semibold
@@ -188,10 +193,10 @@ const MetricsSection = () => {
 BOOK YOUR AUDIT ASSESSMENT NOW
 </MagneticButton>
 
-          <p className="mt-4 text-white font-bold">
+          <p className="mt-4 text-white font-bold mb-0 lg:mb-4">
     HURRY! Only <span className="text-red-500">08 slots</span> left for the free audit assessment
           </p>
-          <p className="mt-4 text-sm lg:text-lg text-white text-center lg:text-left ml-6 lg:ml-[28rem] text-center">
+          <p className="mt-4 text-sm lg:text-lg text-white text-center lg:text-left ml-6 lg:ml-[28rem] text-center mb-0 lg:mb-4">
             Trusted by 400+ | Metro Pharma + FreshMart  {" "}
             <span className="text-white font-medium">
              | Free Slots Closing Fast

@@ -1,5 +1,5 @@
 import React from "react";
-import logo from "../Images/wworks-logo.svg";
+import logo from "../Images/chart-1.png";
 
 const AttentionBanner = () => {
   return (
@@ -13,14 +13,14 @@ const AttentionBanner = () => {
       "
     >
       {/* MAIN CONTAINER */}
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-4 mt-6">
+      <div id="first-section" className="max-w-7xl mx-auto flex items-center justify-between px-4 mt-6">
 
         {/* 🟢 LEFT LOGO */}
         <div className="flex items-center">
          <img
   src={logo}
   alt="Company Logo"
-  className="h-8 md:h-10 w-auto brightness-0 invert"
+  className="h-8 md:h-20 w-auto brightness-0 invert"
 />
 
         </div>

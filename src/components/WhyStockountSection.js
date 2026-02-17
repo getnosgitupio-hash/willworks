@@ -1,5 +1,6 @@
 import React from "react";
 import MagneticButton from "./Button";
+import stock from "../Images/chart.png";
 
 const WhyStockountSection = () => {
   const items = [
@@ -7,13 +8,13 @@ const WhyStockountSection = () => {
     "MSMEs & fast-growing enterprises",
     "Operations, inventory & finance heads",
     "Retail, warehousing, pharma, FMCG, e-commerce",
-    "Manufacturers",
+    "Manufacturing & Auditing Firms",
   ];
 
   return (
     <section
       className="
-        relative py-20 overflow-hidden
+        relative py-10 lg:py-12 overflow-hidden
         bg-gradient-to-br from-black via-[#14001f] to-[#2a0140]
       "
     >
@@ -50,7 +51,7 @@ const WhyStockountSection = () => {
                 bg-gradient-to-r from-purple-400 to-fuchsia-500
               "
             >
-               Perfect 
+              Perfect
             </span>{" "}
             For
           </h2>
@@ -102,7 +103,12 @@ const WhyStockountSection = () => {
             If inventory accuracy affects your profits, this applies to you.
           </p>
 
-          <MagneticButton
+          <MagneticButton onClick={() => {
+            const section = document.getElementById("audit");
+            if (section) {
+              section.scrollIntoView({ behavior: "smooth" });
+            }
+          }}
             className="
               bg-gradient-to-r from-purple-600 to-fuchsia-600
               text-white font-semibold
@@ -113,23 +119,42 @@ const WhyStockountSection = () => {
             BOOK YOUR FREE 30-MIN AUDIT ASSESSMENT
           </MagneticButton>
 
-           <p className="text-[#FFF] font-semibold mt-4 ">
-    HURRY! Only <span className="text-red-500">08 slots</span> left for the free audit assessment
-  </p>
+          <p className="text-[#FFF] font-semibold mt-4 ">
+            HURRY! Only <span className="text-red-500">08 slots</span> left for the free audit assessment
+          </p>
 
 
           {/* TRUST BAR */}
-    <div className="mt-12 text-center">
-  <p className="text-base md:text-lg text-white">
-    <span className="font-semibold">Trusted by 400+</span>
-    <span className="mx-3 text-white/30">|</span>
-    <span className="text-violet-200">Metro Pharma + FreshMart</span>
-    <span className="mx-3 text-white/30">|</span>
-    <span className="text-red-400 font-semibold">Free Slots Closing Fast</span>
-  </p>
+          <div className="mt-12 text-center">
+            <p className="text-base md:text-lg text-white">
+              <span className="font-semibold">Trusted by 400+</span>
+              <span className="mx-3 text-white/30">|</span>
+              <span className="text-violet-200">Lumino Industries +</span>
+              <span className="text-red-400 font-semibold"> Metro Pharma </span>
+            </p>
+            <div className="flex flex-col items-center text-center mt-10">
+          {/* Centered image */}
+     <div className="flex flex-col items-center text-center mt-0">
+  {/* Centered image */}
+  <img
+    src={stock}
+    alt="Stock"
+    className="mb-4 w-3/4 max-w-lg h-auto object-contain"
+  />
+
+  {/* Content below the image */}
+  
 </div>
 
+
+          {/* Content below the image */}
+
+
         </div>
+          </div>
+
+        </div>
+        
 
       </div> {/* ✅ container closed */}
     </section>

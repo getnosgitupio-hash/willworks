@@ -116,7 +116,15 @@ export default function ComplianceReadySection() {
             visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
-          <button className="
+          <button 
+
+           onClick={() => {
+    const section = document.getElementById("audit");
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+  }}
+           className="
               bg-gradient-to-r from-purple-600 to-fuchsia-600
               text-white font-semibold
               py-4 px-12 rounded-xl

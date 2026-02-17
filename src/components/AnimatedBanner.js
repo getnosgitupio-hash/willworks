@@ -22,7 +22,7 @@ const AnimatedBanner = () => {
   const floatingY = Math.sin(dashboardFloat * 0.02) * 10;
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-blue-50 via-blue-100 to-white">
+    <section id="first-section" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-blue-50 via-blue-100 to-white">
       {/* Animated gradient background */}
       <div className="absolute inset-0 opacity-30">
         <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full filter blur-3xl animate-pulse"></div>
@@ -51,7 +51,8 @@ const AnimatedBanner = () => {
 
             {/* CTAs with animations */}
             <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up" style={{animationDelay: '0.8s'}}>
-              <button className="group relative px-8 py-4 bg-blue-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 overflow-hidden">
+              <button  
+              className="group relative px-8 py-4 bg-blue-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 overflow-hidden">
                 <span className="relative z-10">Book Your Free 30-Min Audit Assessment</span>
                 <div className="absolute inset-0 bg-blue-700 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
               </button>

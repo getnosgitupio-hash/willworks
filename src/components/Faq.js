@@ -24,9 +24,27 @@ const faqs = [
   {
     question: "Is the data secure and compliant?",
     answer:
-      "Yes, GDPR, CCPA, ISO 27001, SOC 2 Type II, HIPAA, and pharma regulations. Enterprise encryption, role-based access, and full audit trails.",
+      "Yes, GDPR, CCPA, ISO 27001, Enterprise encryption, role-based access, and full audit trails.",
+  },
+
+  // ✅ NEWLY ADDED (as requested)
+  {
+    question: "What is Audit Resolution?",
+    answer:
+      "One of the key feature of Stockount.",
+  },
+  {
+    question: "What do we offer for the Enterprise Model?",
+    answer:
+      "Unlimited locations and users, a dedicated implementation manager, priority API integrations with your ERP/WMS, custom compliance workflows, and 24/7 priority support with guaranteed response times.",
+  },
+  {
+    question: "What kind of support does Stockount provide?",
+    answer:
+      "Hands-on implementation from Day 1 including team training and workflow setup. Ongoing support via email, chat, and phone. Enterprise clients receive dedicated account management and priority response.",
   },
 ];
+
 
 const FAQSection = () => {
   const [activeIndex, setActiveIndex] = useState(null);

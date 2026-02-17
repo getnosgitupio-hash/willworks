@@ -2,8 +2,8 @@ import React, { useRef } from "react";
 import Loaders from "../components/Loaders";
 import profile1 from "../Images/3.png";
 import profile2 from "../Images/5.png";
-import profile3 from "../Images/6.png";
-import profile4 from "../Images/7.png";
+import profile3 from "../Images/girl.png";
+import profile4 from "../Images/men.png";
 import MagneticButton from "./Button";
 import Slider from "react-slick";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -25,17 +25,18 @@ const testimonials = [
     image: profile2,
   },
   {
-    text: "Warehouse picking errors were killing us. Inventory said 100 units, we picked 98. Customers complained every time. Stockount's barcode scanning eliminated manual counting errors. Our mis-pick rate dropped from 2% to under 0.3%. Fulfillment time is 25% faster.",
-    name: "Carla",
-    band: "Warehouse Manager, QuickFulfill E-Commerce (Verified User)",
-    image: profile3,
-  },
-  {
-    text: "Inventory discrepancies cost us Rs 30 lakh last year. We didn't know if items were stolen, damaged, or just miscounted. Stockount's photo-timestamped proof and real-time alerts caught problems before they became disasters. We recovered Rs 8 lakh in the first month.",
-    name: "Sam Jordan",
-    band: "Finance Operations Lead, Global Supply Solutions (Verified User)",
-    image: profile4,
-  },
+  text: "Warehouse picking errors were killing us. Inventory said 100 units, we picked 98. Customers complained every time. Stockount's barcode scanning eliminated manual counting errors. Our mis-pick rate dropped from 2% to under 0.3%. Fulfillment time is 25% faster.",
+  name: "Anita Sharma",
+  band: "Warehouse Manager, QuickShip Commerce Pvt Ltd (Verified User)",
+  image: profile3,
+},
+{
+  text: "Inventory discrepancies cost us Rs 30 lakh last year. We didn't know if items were stolen, damaged, or just miscounted. Stockount's photo-timestamped proof and real-time alerts caught problems before they became disasters. We recovered Rs 8 lakh in the first month.",
+  name: "Rohit Iyer",
+  band: "Finance Operations Lead, Bharat Supply Solutions Ltd (Verified User)",
+  image: profile4,
+},
+
 ];
 
 export default function TestimonialsImageBG() {
@@ -65,7 +66,7 @@ export default function TestimonialsImageBG() {
   };
 
   return (
-    <section className="relative py-10 lg:py-28 overflow-hidden bg-gradient-to-br from-[#2a0140] via-[#3b0066] to-[#14001f]">
+    <section className="relative py-10 lg:py-14 overflow-hidden bg-gradient-to-br from-[#2a0140] via-[#3b0066] to-[#14001f]">
       
       {/* Heading */}
       <div className="relative max-w-7xl mx-auto px-4 text-center mb-14 z-10">
@@ -122,7 +123,14 @@ export default function TestimonialsImageBG() {
 
       {/* CTA */}
       <div className="mt-6 lg:mt-16 flex flex-col items-center gap-4 relative z-10 text-center">
-        <MagneticButton className="bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white font-semibold py-4 px-12 rounded-xl text-[10px] lg:text-xl">
+        <MagneticButton
+         onClick={() => {
+    const section = document.getElementById("audit");
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+  }} 
+         className="bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white font-semibold py-4 px-12 rounded-xl text-[10px] lg:text-xl">
          Join 400+ Trusted Operations Leaders Now
         </MagneticButton>
          <p className="text-[#FFF] font-semibold mt-4 ">

@@ -9,6 +9,8 @@ import {
   ShieldCheck,
   Percent,
   CheckCircle,
+  Zap,
+
 } from "lucide-react";
 import MagneticButton from "./Button";
 
@@ -66,7 +68,7 @@ const AuditHero = () => {
       <div className="absolute inset-0 noise-overlay pointer-events-none" />
 
       {/* CONTENT */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-10 lg:pt-24 pb-10 lg:pb-28 grid lg:grid-cols-[1.1fr_0.9fr] gap-14 items-start">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-10 lg:pt-20 pb-10 lg:pb-18 grid lg:grid-cols-[1.1fr_0.9fr] gap-14 items-start">
 
         {/* LEFT CONTENT */}
         <div className="max-w-xl">
@@ -89,7 +91,12 @@ const AuditHero = () => {
             {/* CTA */}
            <div className="flex flex-col items-start gap-4 mt-6 mr-6 lg:mr-0">
   {/* CTA Button */}
-  <MagneticButton
+  <MagneticButton  onClick={() => {
+    const section = document.getElementById("audit");
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+  }}
     className="
       bg-gradient-to-r from-purple-600 to-fuchsia-600
       text-white font-semibold
@@ -178,6 +185,18 @@ const AuditHero = () => {
               Always compliant
             </h3>
           </motion.div>
+
+          <motion.div
+  variants={cardAnim}
+  className={`${cardBase} lg:col-span-2`}
+>
+  <Zap className={iconBase} />
+  <p className="text-xs text-slate-400">2 days of Stock </p>
+  <h3 className="text-white text-lg font-semibold">
+    counting to 2 hours
+  </h3>
+</motion.div>
+
 
         </motion.div>
       </div>
